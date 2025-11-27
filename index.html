@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Beauty Box</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    :root {
+      --pink-light: #ffe6f2;
+      --pink-main: #ff8fb7;
+      --pink-deep: #ff5b9a;
+      --text-main: #3b2734;
+      --bg-main: #fff7fb;
+      --card-bg: #ffffff;
+      --border-soft: #ffd0e4;
+      --shadow-soft: 0 10px 25px rgba(255, 143, 183, 0.25);
+      --radius-large: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #ffe9f5 0%, #fff7fb 40%, #ffe0f0 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(160deg, #fffafc 0%, #ffeef7 45%, #ffffff 100%);
+      border-radius: 32px;
+      box-shadow: 0 18px 45px rgba(255, 143, 183, 0.4);
+      padding: 18px 16px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .branding {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 10px 18px rgba(255, 108, 170, 0.65);
+      font-size: 18px;
+    }
+
+    .branding-text h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .branding-text p {
+      font-size: 11px;
+      color: #7f556f;
+    }
+
+    .header-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 143, 183, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #aa6b8e;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-pill i {
+      font-size: 12px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #7f556f;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 143, 183, 0.36);
+      color: #a36388;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill i {
+      font-size: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 10px 2px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-subtitle {
+      font-size: 11px;
+      color: #a06c8d;
+      margin: 0 2px 10px;
+    }
+
+    /* Product grid */
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-large);
+      padding: 8px;
+      box-shadow: 0 10px 18px rgba(255, 175, 207, 0.25);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .product-card.selected {
+      border-color: var(--pink-main);
+      box-shadow: 0 14px 28px rgba(255, 108, 170, 0.45);
+      transform: translateY(-2px);
+      background: linear-gradient(145deg, #fff8fc, #ffe9f5);
+    }
+
+    .product-image-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #ffd5e7;
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-image-wrap img {
+      transform: scale(1.03);
+    }
+
+    .product-label {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 7px;
+      font-size: 9px;
+      border-radius: 999px;
+      color: #b05a86;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(6px);
+    }
+
+    .product-label i {
+      font-size: 9px;
+    }
+
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 2px;
+    }
+
+    .product-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .product-desc {
+      font-size: 10px;
+      color: #9a6a87;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .mini-tag {
+      font-size: 9px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255, 143, 183, 0.14);
+      color: #b05a86;
+    }
+
+    /* Bottom bar */
+
+    .bottom-bar {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(255, 247, 251, 0.1), #ffeef7);
+      border-radius: 20px;
+      margin-top: 8px;
+      padding: 10px 10px 6px;
+      border: 1px solid rgba(255, 186, 214, 0.7);
+      box-shadow: 0 12px 26px rgba(225, 121, 165, 0.4);
+      backdrop-filter: blur(14px);
+    }
+
+    .bottom-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, opacity 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      flex: 1.1;
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(255, 108, 170, 0.6);
+    }
+
+    .btn-primary i {
+      font-size: 13px;
+    }
+
+    .btn-primary.disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      flex: 1.1;
+      background: #ffffff;
+      color: #b05a86;
+      border: 1px dashed rgba(255, 143, 183, 0.8);
+      box-shadow: 0 8px 18px rgba(255, 179, 214, 0.45);
+    }
+
+    .btn-ghost i {
+      font-size: 15px;
+    }
+
+    .btn-ghost.disabled {
+      opacity: 0.55;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 143, 183, 0.8);
+      box-shadow: 0 8px 18px rgba(255, 179, 214, 0.45);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .btn-icon i {
+      font-size: 16px;
+      color: #b05a86;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -2px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--pink-deep);
+      color: #fff;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px #fff;
+    }
+
+    /* Cart modal */
+    .cart-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .cart-modal-content {
+      background: #ffeff5;
+      padding: 20px;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 450px;
+      max-height: 80%;
+      overflow-y: auto;
+    }
+
+    .cart-modal-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .cart-modal-header h3 {
+      font-size: 18px;
+    }
+
+    .close-btn {
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--pink-deep);
+    }
+
+    .cart-items-list {
+      font-size: 14px;
+      color: #7f556f;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Toast */
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 88px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(40, 21, 31, 0.92);
+      color: #ffe9f5;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .toast i {
+      color: #ff8fb7;
+    }
+
+    /* Confetti */
+
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 14px;
+      border-radius: 4px;
+      opacity: 0;
+      animation: confetti-fall 1.3s ease-out forwards;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(-20px) rotateZ(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotateZ(240deg);
+        opacity: 0;
+      }
+    }
+
+    /* Small screens */
+
+    @media (max-width: 360px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .app {
+        border-radius: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Toast -->
+    <div id="toast" class="toast">
+      <i class="fa-solid fa-heart"></i>
+      <span id="toast-text">Please select at least one Beauty Box.</span>
+    </div>
+
+    <!-- Confetti container -->
+    <div id="confetti" class="confetti-container" style="display: none;"></div>
+
+    <header class="app-header">
+      <div class="branding">
+        <div class="logo-circle">BB</div>
+        <div class="branding-text">
+          <h1>Beauty Box</h1>
+          <p>Curated self-care gift sets</p>
+        </div>
+      </div>
+    </header>
+
+    <p class="tagline">Get insights on How to Get Products to Promote</p>
+
+    <div class="section-title">
+      <span>Choose a Beauty Box</span>
+    </div>
+    <p class="section-subtitle">Tap one or more boxes below and press Add to cart.</p>
+
+    <main class="products-grid">
+      <!-- Card 1 -->
+      <article class="product-card" data-id="1" data-name="Beauty Box #1">
+        <div class="product-image-wrap">
+          <img
+            src="https://www.sephora.com/productimages/sku/s2907822-main-zoom.jpg?imwidth=630"
+            alt="Beauty Box #1 gift set"
+          />
+          <div class="product-label">
+            <i class="fa-solid fa-star"></i> Bestseller
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Beauty Box #1</div>
+          <div class="product-desc">Glow essentials for soft and radiant skin.</div>
+          <div class="product-meta">
+            <div class="mini-tag">Soft glow</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="product-card" data-id="2" data-name="Beauty Box #2">
+        <div class="product-image-wrap">
+          <img
+            src="https://www.sephora.com/productimages/sku/s2907236-main-zoom.jpg?imwidth=630"
+            alt="Beauty Box #2 gift set"
+          />
+          <div class="product-label">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Radiance
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Beauty Box #2</div>
+          <div class="product-desc">Brightening favorites for an instant pick-me-up.</div>
+          <div class="product-meta">
+            <div class="mini-tag">Bright skin</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="product-card" data-id="3" data-name="Beauty Box #3">
+        <div class="product-image-wrap">
+          <img
+            src="https://www.sephora.com/productimages/sku/s2907178-main-zoom.jpg?imwidth=630"
+            alt="Beauty Box #3 gift set"
+          />
+          <div class="product-label">
+            <i class="fa-solid fa-moon"></i> Night ritual
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Beauty Box #3</div>
+          <div class="product-desc">Soothing nighttime routine to help you unwind.</div>
+          <div class="product-meta">
+            <div class="mini-tag">Relax</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="product-card" data-id="4" data-name="Beauty Box #4">
+        <div class="product-image-wrap">
+          <img
+            src="https://www.sephora.com/productimages/sku/s2907772-main-zoom.jpg?imwidth=630"
+            alt="Beauty Box #4 gift set"
+          />
+          <div class="product-label">
+            <i class="fa-solid fa-crown"></i> Luxe edit
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Beauty Box #4</div>
+          <div class="product-desc">Premium picks for the ultimate pamper moment.</div>
+          <div class="product-meta">
+            <div class="mini-tag">Luxury</div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section class="bottom-bar">
+      <div class="bottom-actions">
+        <button id="add-btn" class="btn btn-primary">
+          <i class="fa-solid fa-plus"></i>
+          <span>Add</span>
+        </button>
+
+        <button id="cart-btn" class="btn btn-icon">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+
+        <button id="checkout-btn" class="btn btn-ghost disabled">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span>Get insights</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="cart-modal">
+    <div class="cart-modal-content">
+      <div class="cart-modal-header">
+        <h3>Your Cart</h3>
+        <button id="closeCartModal" class="close-btn">×</button>
+      </div>
+      <div id="cart-items" class="cart-items-list">
+        <span style="opacity: 0.6">Your cart is empty.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const productCards = document.querySelectorAll(".product-card");
+    const addBtn = document.getElementById("add-btn");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const cartBtn = document.getElementById("cart-btn");
+    const cartBadge = document.getElementById("cart-badge");
+    const cartModal = document.getElementById("cartModal");
+    const cartItemsContainer = document.getElementById("cart-items");
+    const closeCartModal = document.getElementById("closeCartModal");
+    const toastEl = document.getElementById("toast");
+    const toastTextEl = document.getElementById("toast-text");
+    const confettiContainer = document.getElementById("confetti");
+
+    let selectedIds = new Set();
+    let cartItems = [];
+
+    function updateCartUI() {
+      cartBadge.textContent = cartItems.length;
+      cartBadge.style.visibility = cartItems.length > 0 ? "visible" : "hidden";
+
+      if (cartItems.length > 0) {
+        checkoutBtn.classList.remove("disabled");
+      } else {
+        checkoutBtn.classList.add("disabled");
+      }
+    }
+
+    function showToast(message) {
+      toastTextEl.textContent = message;
+      toastEl.classList.add("show");
+      setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2000);
+    }
+
+    function triggerConfetti() {
+      confettiContainer.innerHTML = "";
+      confettiContainer.style.display = "block";
+
+      const colors = ["#ff8fb7", "#ffb3d4", "#ffd6e8", "#ff7aa8", "#ffc1dd"];
+      const pieces = 90;
+
+      for (let i = 0; i < pieces; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("confetti-piece");
+        const left = Math.random() * 100;
+        const delay = Math.random() * 0.4;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const scale = 0.8 + Math.random() * 0.6;
+
+        piece.style.left = left + "vw";
+        piece.style.backgroundColor = color;
+        piece.style.animationDelay = delay + "s";
+        piece.style.transform = "scale(" + scale + ")";
+        confettiContainer.appendChild(piece);
+      }
+
+      setTimeout(() => {
+        confettiContainer.style.display = "none";
+        confettiContainer.innerHTML = "";
+      }, 1500);
+    }
+
+    productCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const id = card.dataset.id;
+        if (selectedIds.has(id)) {
+          selectedIds.delete(id);
+          card.classList.remove("selected");
+        } else {
+          selectedIds.add(id);
+          card.classList.add("selected");
+        }
+      });
+    });
+
+    addBtn.addEventListener("click", () => {
+      if (selectedIds.size === 0) {
+        showToast("Please select at least one Beauty Box.");
+        return;
+      }
+
+      selectedIds.forEach((id) => {
+        const card = document.querySelector('.product-card[data-id="' + id + '"]');
+        if (card) {
+          const name = card.dataset.name;
+          const image = card.querySelector("img").src;
+          cartItems.push({ name: name, image: image });
+        }
+        card.classList.remove("selected");
+      });
+
+      selectedIds.clear();
+      updateCartUI();
+      showToast("Beauty Box added to cart 💖");
+    });
+
+    cartBtn.addEventListener("click", () => {
+      if (cartItems.length === 0) {
+        cartItemsContainer.innerHTML = '<span style="opacity: 0.6">Your cart is empty.</span>';
+      } else {
+        cartItemsContainer.innerHTML = cartItems.map(item => {
+          return `
+            <div class="cart-item">
+              <img src="${item.image}" alt="${item.name}" />
+              <span>${item.name}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      cartModal.style.display = "flex";
+    });
+
+    closeCartModal.addEventListener("click", () => {
+      cartModal.style.display = "none";
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      if (cartItems.length === 0) {
+        showToast("Your cart is empty.");
+        return;
+      }
+
+      triggerConfetti();
+      showToast("Order received! Thank you 🌸");
+      cartItems = [];
+      updateCartUI();
+    });
+
+    updateCartUI();
+  </script>
+</body>
+</html>
